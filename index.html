@@ -7,56 +7,67 @@
 <meta name="description" content="Baixe o catálogo da Maria Embalagens e cadastre-se para receber o catálogo atualizado e as ofertas da semana no WhatsApp ou no e-mail. Dentro do Ceasa de Santo André.">
 <meta property="og:title" content="Catálogo Maria Embalagens">
 <meta property="og:description" content="Catálogo atualizado e ofertas da semana no seu WhatsApp ou e-mail. Ceasa de Santo André.">
+<meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Paleta do manual de identidade v1.0. Amarelo só no marca-texto do título. */
 :root{
-  --preto:#111111; --grafite:#2D2D2D; --branco:#FFFFFF; --nevoa:#F2F1EE;
-  --amarelo:#FEE201; --vermelho:#E3241B; --cinza:#6B6B6B;
+  --preto:#111111; --grafite:#2D2D2D; --tonal:#3A3A3A; --branco:#FFFFFF; --nevoa:#F2F1EE;
+  --amarelo:#FEE201; --vermelho:#E3241B; --vermelho-escuro:#C21D15; --cinza:#6B6B6B; --linha:#D9D7D1;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Barlow,system-ui,sans-serif;color:var(--preto);background:var(--nevoa);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.cond{font-family:"Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.01em}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.lacre{height:6px;background:var(--vermelho)}
+.lacre{height:5px;background:var(--vermelho)}
 
 /* topo */
 .topo{background:var(--preto);color:var(--branco)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
 .topo img{height:34px;width:auto;display:block}
-.topo a.zap{font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);padding:7px 12px;white-space:nowrap}
-.topo a.zap:hover{border-color:var(--amarelo);color:var(--amarelo)}
+.topo a.zap{font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid rgba(255,255,255,.3);padding:7px 12px;white-space:nowrap}
+.topo a.zap:hover{border-color:var(--branco)}
 
 /* hero */
 .hero{background:var(--preto);color:var(--branco);padding:36px 0 44px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border:60px solid var(--grafite);border-radius:50%;opacity:.7}
+.hero .sacola{position:absolute;right:-40px;bottom:-70px;width:340px;height:auto;fill:var(--tonal);opacity:.9;pointer-events:none}
+@media(max-width:620px){.hero .sacola{width:230px;right:-70px;bottom:-60px;opacity:.6}}
 .hero .wrap{position:relative;z-index:1}
 .selo{display:inline-block;background:var(--vermelho);color:var(--branco);font-family:"Barlow Condensed";font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px}
+.selo.claro{background:var(--branco);color:var(--preto)}
 h1{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-size:clamp(44px,10vw,88px);line-height:1.02;margin:16px 0 14px;max-width:12ch}
-.marca{background:linear-gradient(transparent 6%,var(--amarelo) 6%,var(--amarelo) 94%,transparent 94%);color:var(--preto);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.marca{background:linear-gradient(transparent 8%,var(--amarelo) 8%,var(--amarelo) 92%,transparent 92%);color:var(--preto);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hero p.lide{font-size:clamp(17px,2.6vw,21px);color:#d9d8d4;max-width:34ch;margin:0 0 24px}
 .botoes{display:flex;flex-wrap:wrap;gap:12px}
 .bt{display:inline-flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:21px;letter-spacing:.02em;text-decoration:none;padding:14px 22px;border:0;cursor:pointer;line-height:1.1}
-.bt-amarelo{background:var(--amarelo);color:var(--preto)}
-.bt-amarelo:hover{filter:brightness(.95)}
-.bt-linha{background:transparent;color:var(--branco);border:2px solid var(--branco)}
-.bt-linha:hover{border-color:var(--amarelo);color:var(--amarelo)}
-.bt small{font-family:Barlow;font-weight:600;font-size:13px;text-transform:none;opacity:.8}
+.bt-vermelho{background:var(--vermelho);color:var(--branco)}
+.bt-vermelho:hover{background:var(--vermelho-escuro)}
+.bt-branco{background:var(--branco);color:var(--preto)}
+.bt-branco:hover{background:#e9e8e4}
+.bt-linha{background:transparent;color:var(--branco);border:2px solid rgba(255,255,255,.75)}
+.bt-linha:hover{border-color:var(--branco);background:rgba(255,255,255,.06)}
+.bt-preto{background:var(--preto);color:var(--branco)}
+.bt-preto:hover{background:var(--grafite)}
+.bt-contorno{background:transparent;color:var(--preto);border:2px solid var(--preto)}
+.bt-contorno:hover{background:var(--preto);color:var(--branco)}
+.bt small{font-family:Barlow;font-weight:600;font-size:13px;text-transform:none;opacity:.75}
+.bt:disabled{opacity:.6;cursor:wait}
 .seta{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.baixa{width:16px;height:16px;flex:none;fill:currentColor}
 .provas{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding-top:20px;border-top:1px solid #333;font-weight:600;font-size:15px;color:#d9d8d4}
 .provas b{color:var(--branco);font-family:"Barlow Condensed";font-size:22px;font-weight:800;margin-right:4px}
-.estrelas{color:var(--amarelo);letter-spacing:1px}
+.estrelas{color:var(--branco);letter-spacing:1px}
 
 /* blocos */
 section{padding:48px 0}
 h2{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-size:clamp(32px,6vw,50px);line-height:.95;margin:0 0 10px}
 .sub{color:var(--grafite);font-size:18px;margin:0 0 26px;max-width:46ch}
 .vantagens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:var(--branco);border:2px solid var(--preto);box-shadow:5px 5px 0 var(--preto);padding:18px}
-.card .num{display:inline-block;background:var(--preto);color:var(--amarelo);font-family:"Barlow Condensed";font-weight:900;font-size:20px;width:34px;height:34px;text-align:center;line-height:34px;margin-bottom:10px}
+.card{background:var(--branco);border-top:5px solid var(--preto);padding:20px 18px}
+.card .num{display:block;color:var(--vermelho);font-family:"Barlow Condensed";font-weight:900;font-size:34px;line-height:1;margin-bottom:8px}
 .card h3{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:24px;line-height:1;margin:0 0 6px}
 .card p{margin:0;color:var(--grafite);font-size:16px}
 
@@ -67,46 +78,59 @@ h2{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-
 .cadastro .sub{color:#d9d8d4}
 .lista-check{list-style:none;padding:0;margin:0 0 18px}
 .lista-check li{padding-left:30px;position:relative;margin:8px 0;font-size:17px}
-.lista-check li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;background:var(--amarelo);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 72%)}
-.form{background:var(--branco);color:var(--preto);padding:24px;border-top:8px solid var(--amarelo)}
+.lista-check li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;background:var(--branco);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 72%)}
+.form{background:var(--branco);color:var(--preto);padding:24px;border-top:6px solid var(--vermelho)}
 .form h3{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-size:30px;margin:0 0 2px;line-height:1}
 .form .tempo{color:var(--cinza);font-size:14px;margin:0 0 16px}
 .campo{margin-bottom:14px}
-.campo label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+.campo > label,.rotulo{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
 .campo label span{font-weight:500;color:var(--cinza)}
-.campo input,.campo select{width:100%;font:inherit;font-size:17px;padding:12px;border:2px solid #cfcdc7;background:var(--branco);border-radius:0;color:var(--preto)}
-.campo input:focus,.campo select:focus{outline:none;border-color:var(--preto);box-shadow:0 0 0 3px var(--amarelo)}
+.campo input,.campo select{width:100%;font:inherit;font-size:17px;padding:12px;border:2px solid var(--linha);background:var(--branco);border-radius:0;color:var(--preto)}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--preto);box-shadow:0 0 0 3px rgba(17,17,17,.12)}
 .dois{display:grid;grid-template-columns:1fr;gap:0 12px}
 @media(min-width:520px){.dois{grid-template-columns:1fr 1fr}}
 .canais{display:flex;gap:10px;flex-wrap:wrap}
-.canal{flex:1 1 140px;display:flex;align-items:center;gap:10px;border:2px solid #cfcdc7;padding:12px;cursor:pointer;font-weight:700}
+.canal{flex:1 1 140px;display:flex;align-items:center;gap:10px;border:2px solid var(--linha);padding:12px;cursor:pointer;font-weight:700}
 .canal input{width:20px;height:20px;accent-color:var(--preto)}
-.canal:has(input:checked){border-color:var(--preto);background:#fffbd6}
-.aceite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--grafite);margin:6px 0 16px}
-.aceite input{width:18px;height:18px;margin-top:2px;accent-color:var(--preto);flex:none}
-.form .bt{width:100%;justify-content:center;font-size:24px;padding:16px}
+.canal:has(input:checked){border-color:var(--preto);background:var(--nevoa)}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--grafite);margin:6px 0 4px;padding:10px;border:2px solid transparent;cursor:pointer}
+.aceite input{width:20px;height:20px;margin-top:1px;accent-color:var(--preto);flex:none}
+
+/* erros por campo */
+.msg{display:none;color:var(--vermelho-escuro);font-size:14px;font-weight:600;margin-top:5px}
+.invalido .msg{display:block}
+.invalido input:not([type=checkbox]),.invalido select{border-color:var(--vermelho)}
+.invalido .canal{border-color:var(--vermelho)}
+.aceite.invalido{border-color:var(--vermelho);background:#fdecea}
+.aviso{display:none;background:#fdecea;border-left:5px solid var(--vermelho);padding:10px 12px;font-size:15px;margin:0 0 14px}
+.aviso.ver{display:block}
+.form .bt{width:100%;justify-content:center;font-size:24px;padding:16px;margin-top:12px}
 .privacidade{font-size:13px;color:var(--cinza);margin:12px 0 0}
-.erro{background:#fde7e6;border-left:5px solid var(--vermelho);padding:10px 12px;font-size:15px;margin-bottom:14px;display:none}
-.aviso-demo{background:#fffbd6;border-left:5px solid var(--preto);padding:10px 12px;font-size:14px;margin-top:12px;display:none}
-.ok{display:none;text-align:left}
-.ok h3{font-size:36px}
+
+/* cadastro feito */
+.ok{display:none}
+.ok.ver{display:block}
+.ok .marca-ok{width:56px;height:56px;background:var(--preto);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ok .marca-ok::before{content:"";width:28px;height:28px;background:var(--branco);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 72%)}
+.ok h3{font-size:34px;margin:0 0 8px}
+.ok p{margin:0 0 6px;font-size:17px}
+.ok .detalhe{color:var(--grafite);font-size:15px;margin-bottom:18px}
 .ok .botoes{flex-direction:column}
-.ok .bt{width:100%}
-.bt-preto{background:var(--preto);color:var(--branco)}
+.ok .bt{width:100%;justify-content:center;margin-top:0;font-size:20px}
 
 /* download */
-.baixar{background:var(--branco);border:2px solid var(--preto);box-shadow:6px 6px 0 var(--preto);padding:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.baixar{background:var(--branco);border-left:6px solid var(--preto);padding:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .baixar .pdf{display:flex;gap:16px;align-items:center}
 .icone-pdf{width:56px;height:70px;background:var(--vermelho);color:var(--branco);font-family:"Barlow Condensed";font-weight:900;font-size:20px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%);flex:none}
 .baixar h3{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-size:28px;margin:0;line-height:1}
 .baixar p{margin:4px 0 0;color:var(--grafite)}
-.baixar .links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.baixar .links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .baixar .ver{font-weight:700;font-size:15px}
 
 /* passos */
-.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:p}
-.passo{border-top:6px solid var(--preto);padding-top:12px}
-.passo b{font-family:"Barlow Condensed";font-size:42px;font-weight:900;line-height:1;display:block}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.passo{border-top:5px solid var(--preto);padding-top:12px}
+.passo b{font-family:"Barlow Condensed";font-size:42px;font-weight:900;line-height:1;display:block;color:var(--vermelho)}
 .passo h3{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:24px;margin:4px 0}
 .passo p{margin:0;color:var(--grafite)}
 
@@ -123,8 +147,13 @@ h2{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-
 footer{background:var(--preto);color:#9b9a96;font-size:14px;padding:18px 0 28px;border-top:1px solid #222}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
+/* aviso flutuante */
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:var(--preto);color:var(--branco);padding:12px 18px;font-weight:600;font-size:15px;border-left:5px solid var(--vermelho);opacity:0;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100% - 28px);pointer-events:none}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+@media(min-width:860px){.toast{bottom:28px}}
+
 /* barra fixa no celular */
-.fixa{position:fixed;left:0;right:0;bottom:0;background:var(--preto);padding:10px 14px;display:flex;gap:10px;z-index:9;border-top:3px solid var(--amarelo);transform:translateY(110%);transition:transform .25s}
+.fixa{position:fixed;left:0;right:0;bottom:0;background:var(--preto);padding:10px 14px;display:flex;gap:10px;z-index:9;border-top:3px solid var(--vermelho);transform:translateY(110%);transition:transform .25s}
 .fixa.ver{transform:none}
 .fixa .bt{flex:1;justify-content:center;font-size:18px;padding:12px}
 @media(min-width:860px){.fixa{display:none}}
@@ -142,13 +171,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <main>
 <section class="hero">
+  <svg class="sacola" viewBox="0 0 100 124.05" aria-hidden="true"><path fill-rule="evenodd" d="M13.9 0.0 L13.9 0.7 L12.7 1.9 L12.1 3.7 L0.8 99.0 L0.0 99.1 L0.0 111.0 L0.8 111.1 L1.6 113.6 L3.2 116.6 L4.5 118.4 L6.6 120.6 L8.9 122.3 L10.9 123.2 L11.0 124.0 L89.0 124.0 L89.1 123.2 L90.5 122.6 L92.2 121.5 L95.0 118.9 L96.1 117.5 L97.6 115.1 L98.8 112.4 L99.1 111.2 L99.9 111.1 L99.9 98.9 L99.1 98.8 L87.7 3.1 L87.1 1.7 L86.6 1.1 L86.0 0.7 L86.0 0.0 L69.0 0.0 L69.0 0.7 L67.7 1.8 L67.1 2.9 L66.7 4.5 L66.6 29.8 L66.1 31.6 L65.7 32.4 L64.9 33.5 L63.8 34.5 L62.3 35.3 L60.2 35.9 L39.6 35.9 L37.6 35.3 L36.0 34.4 L34.4 32.7 L34.0 32.0 L33.4 30.2 L33.2 28.2 L33.2 4.3 L32.8 2.8 L31.9 1.4 L30.9 0.7 L30.9 0.0 Z M18.8 6.8 L26.4 6.9 L26.4 29.4 L26.7 31.6 L27.4 34.0 L28.2 35.7 L28.5 36.2 L29.4 37.5 L30.9 39.1 L32.3 40.2 L35.7 41.9 L37.5 42.4 L39.6 42.7 L60.4 42.7 L62.4 42.4 L65.0 41.6 L67.0 40.6 L68.8 39.3 L70.6 37.4 L71.6 35.9 L72.7 33.8 L73.5 30.6 L73.6 6.9 L81.1 6.8 L81.3 7.0 L93.0 104.7 L93.0 107.5 L92.7 109.0 L92.1 110.7 L91.3 112.3 L90.3 113.8 L88.7 115.5 L87.5 116.4 L86.3 117.0 L85.5 117.2 L14.4 117.2 L13.4 116.9 L11.7 115.9 L10.3 114.6 L8.8 112.6 L7.9 110.9 L7.1 108.5 L6.9 107.3 L6.9 104.9 L18.6 7.0 Z"/></svg>
   <div class="wrap">
     <span class="selo">Catálogo atualizado · Ceasa de Santo André</span>
     <h1>Quem é cadastrado fica sabendo <span class="marca">primeiro</span>.</h1>
     <p class="lide">Catálogo novo, ofertas da semana e mercadoria que chegou no seu WhatsApp ou no seu e-mail. Antes de o balcão lotar.</p>
     <div class="botoes">
-      <a class="bt bt-amarelo" href="#cadastro">Quero receber <span class="seta"></span></a>
-      <a class="bt bt-linha" href="#baixar">Baixar o catálogo <small>PDF</small></a>
+      <a class="bt bt-vermelho" href="#cadastro">Quero receber <span class="seta"></span></a>
+      <a class="bt bt-linha" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar><svg class="baixa" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3zM1 14h14v2H1z"/></svg> Baixar o catálogo <small>PDF</small></a>
     </div>
     <div class="provas">
       <span><span class="estrelas">★★★★★</span> <b>5,0</b> no Google, 204 avaliações</span>
@@ -163,10 +193,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2>O que você recebe</h2>
     <p class="sub">Feito para quem compra para o negócio: feira, hortifruti, mercadinho, padaria, lanchonete e adega.</p>
     <div class="vantagens">
-      <div class="card"><span class="num">1</span><h3>Catálogo novo na mão</h3><p>Mudou preço ou entrou produto, o catálogo atualizado chega para você. Nada de pedir com lista velha.</p></div>
-      <div class="card"><span class="num">2</span><h3>Ofertas da semana</h3><p>As ofertas saem para os cadastrados antes de irem para o balcão.</p></div>
-      <div class="card"><span class="num">3</span><h3>Chegou mercadoria</h3><p>Aviso quando chega reposição, para você garantir o seu antes de acabar.</p></div>
-      <div class="card"><span class="num">4</span><h3>Do seu jeito</h3><p>WhatsApp, e-mail ou os dois. Só o que interessa para o seu negócio, e você cancela quando quiser.</p></div>
+      <div class="card"><span class="num">01</span><h3>Catálogo novo na mão</h3><p>Mudou preço ou entrou produto, o catálogo atualizado chega para você. Nada de pedir com lista velha.</p></div>
+      <div class="card"><span class="num">02</span><h3>Ofertas da semana</h3><p>As ofertas saem para os cadastrados antes de irem para o balcão.</p></div>
+      <div class="card"><span class="num">03</span><h3>Chegou mercadoria</h3><p>Aviso quando chega reposição, para você garantir o seu antes de acabar.</p></div>
+      <div class="card"><span class="num">04</span><h3>Do seu jeito</h3><p>WhatsApp, e-mail ou os dois. Só o que interessa para o seu negócio, e você cancela quando quiser.</p></div>
     </div>
   </div>
 </section>
@@ -188,37 +218,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div class="form">
       <form id="formCadastro" novalidate>
         <h3>Quero receber</h3>
-        <p class="tempo">Leva menos de 1 minuto. Ao enviar, o catálogo já fica liberado para baixar.</p>
-        <div class="erro" id="erro" role="alert"></div>
+        <p class="tempo">Leva menos de 1 minuto.</p>
+        <div class="aviso" id="aviso" role="alert"></div>
 
-        <div class="campo">
+        <div class="campo" id="c-nome">
           <label for="nome">Seu nome</label>
-          <input id="nome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?">
+          <input id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+          <div class="msg">Escreva o seu nome.</div>
         </div>
 
-        <div class="campo">
-          <label>Como quer receber?</label>
+        <div class="campo" id="c-canais">
+          <span class="rotulo">Como quer receber?</span>
           <div class="canais">
-            <label class="canal"><input type="checkbox" id="viaZap" name="canal" value="whatsapp" checked> WhatsApp</label>
-            <label class="canal"><input type="checkbox" id="viaEmail" name="canal" value="email" checked> E-mail</label>
+            <label class="canal"><input type="checkbox" id="viaZap" value="whatsapp" checked> WhatsApp</label>
+            <label class="canal"><input type="checkbox" id="viaEmail" value="email" checked> E-mail</label>
           </div>
+          <div class="msg">Marque WhatsApp, e-mail ou os dois.</div>
         </div>
 
         <div class="dois">
-          <div class="campo" id="campoZap">
+          <div class="campo" id="c-whatsapp">
             <label for="whatsapp">WhatsApp</label>
             <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000">
+            <div class="msg">Confira o número com DDD.</div>
           </div>
-          <div class="campo" id="campoEmail">
+          <div class="campo" id="c-email">
             <label for="email">E-mail</label>
             <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">
+            <div class="msg">Confira o e-mail.</div>
           </div>
         </div>
 
         <div class="dois">
-          <div class="campo">
+          <div class="campo" id="c-tipo">
             <label for="tipo">Tipo de negócio</label>
-            <select id="tipo" name="tipo" required>
+            <select id="tipo" name="tipo">
               <option value="">Escolha</option>
               <option>Feirante</option>
               <option>Hortifruti ou sacolão</option>
@@ -230,6 +264,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
               <option>Consumidor final</option>
               <option>Outro</option>
             </select>
+            <div class="msg">Escolha o tipo de negócio.</div>
           </div>
           <div class="campo">
             <label for="cnpj">CNPJ <span>(opcional)</span></label>
@@ -237,20 +272,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           </div>
         </div>
 
-        <label class="aceite"><input type="checkbox" id="aceite" required> Aceito receber o catálogo, ofertas e avisos da Maria Embalagens pelos canais que marquei. Posso cancelar quando quiser.</label>
+        <div id="c-aceite">
+          <label class="aceite" id="l-aceite"><input type="checkbox" id="aceite"> Aceito receber o catálogo, ofertas e avisos da Maria Embalagens pelos canais que marquei. Posso cancelar quando quiser.</label>
+          <div class="msg" style="margin-left:10px">Marque esta caixa para concluir o cadastro.</div>
+        </div>
 
-        <button class="bt bt-amarelo" type="submit" id="enviar">Quero receber <span class="seta"></span></button>
+        <button class="bt bt-vermelho" type="submit" id="enviar">Quero receber <span class="seta"></span></button>
         <p class="privacidade">Seus dados ficam só com a Maria Embalagens e não são repassados a ninguém.</p>
-        <p class="aviso-demo" id="avisoDemo">Modo de teste: o cadastro ainda não está ligado à planilha. Preencha SCRIPT_URL no começo do script desta página para salvar os cadastros.</p>
       </form>
 
-      <div class="ok" id="ok" aria-live="polite">
+      <div class="ok" id="ok" role="status" aria-live="polite" tabindex="-1">
+        <div class="marca-ok"></div>
         <span class="selo">Cadastro feito</span>
-        <h3 style="margin-top:12px" id="okTitulo">Pronto!</h3>
-        <p id="okTexto">Você está na lista. O próximo catálogo e as ofertas chegam pelo canal que você escolheu.</p>
+        <h3 style="margin-top:12px" id="okTitulo">Pronto, você está cadastrado!</h3>
+        <p id="okTexto">Você entrou na lista da Maria Embalagens.</p>
+        <p class="detalhe" id="okDetalhe">O próximo catálogo e as ofertas da semana chegam pelo canal que você escolheu.</p>
         <div class="botoes">
-          <a class="bt bt-amarelo" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" target="_blank" rel="noopener">Baixar o catálogo agora <span class="seta"></span></a>
-          <a class="bt bt-preto" href="https://wa.me/5511941328822?text=Ol%C3%A1!%20Acabei%20de%20me%20cadastrar%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Fazer pedido no WhatsApp</a>
+          <a class="bt bt-preto" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar><svg class="baixa" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3zM1 14h14v2H1z"/></svg> Baixar o catálogo agora</a>
+          <a class="bt bt-contorno" href="https://wa.me/5511941328822?text=Ol%C3%A1!%20Acabei%20de%20me%20cadastrar%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Fazer pedido no WhatsApp</a>
         </div>
       </div>
     </div>
@@ -268,7 +307,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         </div>
       </div>
       <div class="links">
-        <a class="bt bt-amarelo" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" target="_blank" rel="noopener" data-evento="download">Baixar o catálogo <span class="seta"></span></a>
+        <a class="bt bt-preto" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar><svg class="baixa" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3zM1 14h14v2H1z"/></svg> Baixar o catálogo</a>
         <a class="ver" href="https://drive.google.com/file/d/1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B/view?usp=drive_link" target="_blank" rel="noopener">Ver no navegador</a>
       </div>
     </div>
@@ -294,7 +333,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <h2>Onde fica</h2>
       <p class="sub">Av. dos Estados, 2195, Núcleo B, Box 2, dentro do Ceasa de Santo André (Santa Terezinha), Santo André, SP. CEP 09210-580.</p>
       <div class="botoes">
-        <a class="bt bt-amarelo" href="https://www.google.com/maps/search/?api=1&query=Maria+Embalagens%2C+Av.+dos+Estados%2C+2195%2C+Santa+Terezinha%2C+Santo+Andr%C3%A9+-+SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a class="bt bt-branco" href="https://www.google.com/maps/search/?api=1&query=Maria+Embalagens%2C+Av.+dos+Estados%2C+2195%2C+Santa+Terezinha%2C+Santo+Andr%C3%A9+-+SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
         <a class="bt bt-linha" href="https://wa.me/5511941328822" target="_blank" rel="noopener">Chamar no WhatsApp</a>
       </div>
     </div>
@@ -319,15 +358,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </footer>
 
 <div class="fixa" id="fixa">
-  <a class="bt bt-amarelo" href="#cadastro">Quero receber</a>
-  <a class="bt bt-linha" href="#baixar">Baixar PDF</a>
+  <a class="bt bt-vermelho" href="#cadastro">Quero receber</a>
+  <a class="bt bt-linha" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar>Baixar PDF</a>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // Planilha "lead_contacts" (aba Cadastros), o mesmo Apps Script da página anterior.
 // Vazio = modo de teste: o formulário funciona, mas não salva.
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCyZuj7lY7cpyYOjqj0Objt55ysr8jUrO4Zcq3Rrhak9em24TEPX6ZBLInOc01Bcfnaw/exec";
-const CATALOGO = "https://drive.google.com/uc?export=download&id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B";
 
 const $ = (id) => document.getElementById(id);
 function origem() {
@@ -336,6 +376,21 @@ function origem() {
     return q.get("utm_source") || q.get("origem") || (document.referrer ? new URL(document.referrer).hostname : "direto");
   } catch { return "direto"; }
 }
+
+// aviso flutuante
+let tempoToast;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("ver");
+  clearTimeout(tempoToast);
+  tempoToast = setTimeout(() => t.classList.remove("ver"), 3500);
+}
+
+// botões de baixar: o link já é o download direto do PDF, sem passar por outra parte da página
+document.querySelectorAll("[data-baixar]").forEach((a) =>
+  a.addEventListener("click", () => toast("Baixando o catálogo. Confira a pasta de downloads."))
+);
 
 // máscara simples do WhatsApp
 $("whatsapp").addEventListener("input", (e) => {
@@ -348,33 +403,52 @@ $("whatsapp").addEventListener("input", (e) => {
 
 // mostra só os campos dos canais marcados
 function canais() {
-  $("campoZap").style.display = $("viaZap").checked ? "" : "none";
-  $("campoEmail").style.display = $("viaEmail").checked ? "" : "none";
+  $("c-whatsapp").style.display = $("viaZap").checked ? "" : "none";
+  $("c-email").style.display = $("viaEmail").checked ? "" : "none";
 }
 $("viaZap").addEventListener("change", canais);
 $("viaEmail").addEventListener("change", canais);
 canais();
 
-function erro(msg, campo) {
-  $("erro").textContent = msg;
-  $("erro").style.display = "block";
-  if (campo) $(campo).focus();
+// erros por campo
+function marcar(id, ruim) {
+  const el = id === "c-aceite" ? $("l-aceite") : $(id);
+  el.classList.toggle("invalido", ruim);
+  if (id === "c-aceite") $("c-aceite").classList.toggle("invalido", ruim);
 }
+const limpar = { nome: "c-nome", whatsapp: "c-whatsapp", email: "c-email", tipo: "c-tipo", viaZap: "c-canais", viaEmail: "c-canais", aceite: "c-aceite" };
+Object.entries(limpar).forEach(([campo, bloco]) => {
+  ["input", "change"].forEach((ev) => $(campo).addEventListener(ev, () => { marcar(bloco, false); $("aviso").classList.remove("ver"); }));
+});
 
 $("formCadastro").addEventListener("submit", async (e) => {
   e.preventDefault();
-  $("erro").style.display = "none";
+  $("aviso").classList.remove("ver");
   const nome = $("nome").value.trim();
   const zap = $("viaZap").checked;
   const mail = $("viaEmail").checked;
   const whatsapp = $("whatsapp").value.replace(/\D/g, "");
   const email = $("email").value.trim();
-  if (!nome) return erro("Escreva o seu nome.", "nome");
-  if (!zap && !mail) return erro("Marque WhatsApp, e-mail ou os dois.");
-  if (zap && whatsapp.length < 10) return erro("Confira o WhatsApp com DDD.", "whatsapp");
-  if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erro("Confira o e-mail.", "email");
-  if (!$("tipo").value) return erro("Escolha o tipo de negócio.", "tipo");
-  if (!$("aceite").checked) return erro("Marque que aceita receber as mensagens.", "aceite");
+
+  const faltas = [];
+  const checar = (bloco, ruim, foco, texto) => { marcar(bloco, ruim); if (ruim) faltas.push({ foco, texto }); };
+  checar("c-nome", !nome, "nome", "seu nome");
+  checar("c-canais", !zap && !mail, "viaZap", "como quer receber");
+  checar("c-whatsapp", zap && whatsapp.length < 10, "whatsapp", "o WhatsApp com DDD");
+  checar("c-email", mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), "email", "o e-mail");
+  checar("c-tipo", !$("tipo").value, "tipo", "o tipo de negócio");
+  checar("c-aceite", !$("aceite").checked, "aceite", "a caixa de aceite");
+
+  if (faltas.length) {
+    const lista = faltas.map((f) => f.texto);
+    const texto = lista.length > 1 ? lista.slice(0, -1).join(", ") + " e " + lista.at(-1) : lista[0];
+    $("aviso").textContent = `Falta ajustar: ${texto}. Os campos estão marcados em vermelho.`;
+    $("aviso").classList.add("ver");
+    const primeiro = $(faltas[0].foco);
+    primeiro.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => primeiro.focus({ preventScroll: true }), 300);
+    return;
+  }
 
   const dados = {
     nome,
@@ -391,19 +465,24 @@ $("formCadastro").addEventListener("submit", async (e) => {
   bt.disabled = true;
   bt.textContent = "Enviando…";
   try {
-    const url = CATALOGO; // sempre o PDF atual do Drive
     if (SCRIPT_URL) {
       const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(dados) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.erro || "falha");
-    } else $("avisoDemo").style.display = "block";
-    document.querySelectorAll("#ok a.bt-amarelo").forEach((a) => (a.href = url));
-    $("formCadastro").style.display = SCRIPT_URL ? "none" : "";
-    $("ok").style.display = "block";
-    $("okTitulo").textContent = `Pronto, ${nome.split(" ")[0]}!`;
+    }
+    const primeiroNome = nome.split(" ")[0];
+    $("okTitulo").textContent = `Pronto, ${primeiroNome}! Cadastro feito.`;
+    $("okTexto").textContent = `Você está na lista da Maria Embalagens${SCRIPT_URL ? "" : " (modo de teste, nada foi salvo)"}.`;
+    $("okDetalhe").textContent = `O próximo catálogo e as ofertas da semana chegam pelo ${dados.canais === "WhatsApp e E-mail" ? "WhatsApp e pelo e-mail" : dados.canais === "WhatsApp" ? "WhatsApp" : "e-mail"}.`;
+    $("formCadastro").style.display = "none";
+    $("ok").classList.add("ver");
     $("ok").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("ok").focus({ preventScroll: true });
+    toast("Cadastro feito! Você está na lista.");
   } catch {
-    erro("Não deu para enviar agora. Tente de novo em instantes ou chame no WhatsApp.");
+    $("aviso").textContent = "Não deu para enviar agora. Confira a internet e tente de novo, ou chame a gente no WhatsApp.";
+    $("aviso").classList.add("ver");
+    $("aviso").scrollIntoView({ behavior: "smooth", block: "center" });
   } finally {
     bt.disabled = false;
     bt.innerHTML = 'Quero receber <span class="seta"></span>';
@@ -413,7 +492,11 @@ $("formCadastro").addEventListener("submit", async (e) => {
 // barra fixa no celular depois que o topo sai da tela
 const fixa = $("fixa");
 const hero = document.querySelector(".hero");
-new IntersectionObserver(([e]) => fixa.classList.toggle("ver", !e.isIntersecting)).observe(hero);
+// e some enquanto a pessoa preenche o cadastro, para não cobrir os campos
+let heroVisivel = true, formVisivel = false;
+const atualizarFixa = () => fixa.classList.toggle("ver", !heroVisivel && !formVisivel);
+new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting; atualizarFixa(); }).observe(hero);
+new IntersectionObserver(([e]) => { formVisivel = e.isIntersecting; atualizarFixa(); }).observe(document.querySelector(".form"));
 </script>
 </body>
 </html>
