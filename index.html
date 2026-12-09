@@ -79,7 +79,7 @@ h2{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-
 .lista-check{list-style:none;padding:0;margin:0 0 18px}
 .lista-check li{padding-left:30px;position:relative;margin:8px 0;font-size:17px}
 .lista-check li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;background:var(--branco);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 72%)}
-.form{background:var(--branco);color:var(--preto);padding:24px;border-top:6px solid var(--vermelho)}
+.form{background:var(--branco);color:var(--preto);padding:24px;border-top:6px solid var(--preto)}
 .form h3{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-size:30px;margin:0 0 2px;line-height:1}
 .form .tempo{color:var(--cinza);font-size:14px;margin:0 0 16px}
 .campo{margin-bottom:14px}
@@ -147,6 +147,27 @@ h2{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-
 footer{background:var(--preto);color:#9b9a96;font-size:14px;padding:18px 0 28px;border-top:1px solid #222}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
+/* botão principal de download */
+.bt-grande{font-size:26px;padding:18px 28px}
+.bt-grande .baixa{width:20px;height:20px}
+.bt-texto{background:none;border:0;color:#d9d8d4;font-family:Barlow;font-weight:600;font-size:16px;text-transform:none;letter-spacing:0;padding:14px 4px;text-decoration:underline;text-underline-offset:4px}
+.bt-texto:hover{color:var(--branco)}
+.hero .nota{font-size:14px;color:#9b9a96;margin:10px 0 0}
+@media(max-width:620px){.hero .bt-grande{width:100%;justify-content:center;font-size:24px}}
+
+/* janela depois do download */
+.janela{position:fixed;inset:0;background:rgba(17,17,17,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
+.janela.ver{display:flex}
+.janela .caixa{background:var(--branco);color:var(--preto);max-width:440px;width:100%;padding:26px 24px 22px;border-top:6px solid var(--vermelho);position:relative;animation:sobe .2s ease-out}
+@keyframes sobe{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.janela .fechar{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--cinza)}
+.janela .fechar:hover{color:var(--preto)}
+.janela h3{font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase;font-size:32px;line-height:1;margin:12px 0 8px}
+.janela p{margin:0 0 18px;color:var(--grafite);font-size:17px}
+.janela .botoes{flex-direction:column}
+.janela .bt{width:100%;justify-content:center;font-size:21px}
+.janela .agora-nao{background:none;border:0;color:var(--cinza);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:6px;margin:4px auto 0;display:block}
+
 /* aviso flutuante */
 .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:var(--preto);color:var(--branco);padding:12px 18px;font-weight:600;font-size:15px;border-left:5px solid var(--vermelho);opacity:0;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100% - 28px);pointer-events:none}
 .toast.ver{opacity:1;transform:translate(-50%,0)}
@@ -174,12 +195,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <svg class="sacola" viewBox="0 0 100 124.05" aria-hidden="true"><path fill-rule="evenodd" d="M13.9 0.0 L13.9 0.7 L12.7 1.9 L12.1 3.7 L0.8 99.0 L0.0 99.1 L0.0 111.0 L0.8 111.1 L1.6 113.6 L3.2 116.6 L4.5 118.4 L6.6 120.6 L8.9 122.3 L10.9 123.2 L11.0 124.0 L89.0 124.0 L89.1 123.2 L90.5 122.6 L92.2 121.5 L95.0 118.9 L96.1 117.5 L97.6 115.1 L98.8 112.4 L99.1 111.2 L99.9 111.1 L99.9 98.9 L99.1 98.8 L87.7 3.1 L87.1 1.7 L86.6 1.1 L86.0 0.7 L86.0 0.0 L69.0 0.0 L69.0 0.7 L67.7 1.8 L67.1 2.9 L66.7 4.5 L66.6 29.8 L66.1 31.6 L65.7 32.4 L64.9 33.5 L63.8 34.5 L62.3 35.3 L60.2 35.9 L39.6 35.9 L37.6 35.3 L36.0 34.4 L34.4 32.7 L34.0 32.0 L33.4 30.2 L33.2 28.2 L33.2 4.3 L32.8 2.8 L31.9 1.4 L30.9 0.7 L30.9 0.0 Z M18.8 6.8 L26.4 6.9 L26.4 29.4 L26.7 31.6 L27.4 34.0 L28.2 35.7 L28.5 36.2 L29.4 37.5 L30.9 39.1 L32.3 40.2 L35.7 41.9 L37.5 42.4 L39.6 42.7 L60.4 42.7 L62.4 42.4 L65.0 41.6 L67.0 40.6 L68.8 39.3 L70.6 37.4 L71.6 35.9 L72.7 33.8 L73.5 30.6 L73.6 6.9 L81.1 6.8 L81.3 7.0 L93.0 104.7 L93.0 107.5 L92.7 109.0 L92.1 110.7 L91.3 112.3 L90.3 113.8 L88.7 115.5 L87.5 116.4 L86.3 117.0 L85.5 117.2 L14.4 117.2 L13.4 116.9 L11.7 115.9 L10.3 114.6 L8.8 112.6 L7.9 110.9 L7.1 108.5 L6.9 107.3 L6.9 104.9 L18.6 7.0 Z"/></svg>
   <div class="wrap">
     <span class="selo">Catálogo atualizado · Ceasa de Santo André</span>
-    <h1>Quem é cadastrado fica sabendo <span class="marca">primeiro</span>.</h1>
-    <p class="lide">Catálogo novo, ofertas da semana e mercadoria que chegou no seu WhatsApp ou no seu e-mail. Antes de o balcão lotar.</p>
+    <h1>O catálogo da Maria na sua <span class="marca">mão</span>.</h1>
+    <p class="lide">Sacolas, bobinas, redinhas, descartáveis, mel, pimentas e mais, com medida e nome certinho para pedir pelo WhatsApp.</p>
     <div class="botoes">
-      <a class="bt bt-vermelho" href="#cadastro">Quero receber <span class="seta"></span></a>
-      <a class="bt bt-linha" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar><svg class="baixa" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3zM1 14h14v2H1z"/></svg> Baixar o catálogo <small>PDF</small></a>
+      <a class="bt bt-vermelho bt-grande" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar><svg class="baixa" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3zM1 14h14v2H1z"/></svg> Baixar o catálogo <small>PDF grátis</small></a>
+      <a class="bt bt-texto" href="#cadastro">Quero receber as ofertas também</a>
     </div>
+    <p class="nota">Baixa direto, sem cadastro.</p>
     <div class="provas">
       <span><span class="estrelas">★★★★★</span> <b>5,0</b> no Google, 204 avaliações</span>
       <span><b>+35</b> anos no Ceasa</span>
@@ -277,7 +299,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <div class="msg" style="margin-left:10px">Marque esta caixa para concluir o cadastro.</div>
         </div>
 
-        <button class="bt bt-vermelho" type="submit" id="enviar">Quero receber <span class="seta"></span></button>
+        <button class="bt bt-preto" type="submit" id="enviar">Quero receber <span class="seta"></span></button>
         <p class="privacidade">Seus dados ficam só com a Maria Embalagens e não são repassados a ninguém.</p>
       </form>
 
@@ -307,7 +329,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         </div>
       </div>
       <div class="links">
-        <a class="bt bt-preto" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar><svg class="baixa" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3zM1 14h14v2H1z"/></svg> Baixar o catálogo</a>
+        <a class="bt bt-vermelho" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar><svg class="baixa" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3zM1 14h14v2H1z"/></svg> Baixar o catálogo</a>
         <a class="ver" href="https://drive.google.com/file/d/1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B/view?usp=drive_link" target="_blank" rel="noopener">Ver no navegador</a>
       </div>
     </div>
@@ -358,8 +380,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </footer>
 
 <div class="fixa" id="fixa">
-  <a class="bt bt-vermelho" href="#cadastro">Quero receber</a>
-  <a class="bt bt-linha" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar>Baixar PDF</a>
+  <a class="bt bt-vermelho" href="https://drive.google.com/uc?export=download&amp;id=1NbUSjKfF1jVCx3fM6sG7cK3qNy0Zql9B" data-baixar style="flex:1.6">Baixar o catálogo</a>
+  <a class="bt bt-linha" href="#cadastro">Cadastro</a>
+</div>
+
+<div class="janela" id="janela" role="dialog" aria-modal="true" aria-labelledby="janelaTitulo">
+  <div class="caixa">
+    <button class="fechar" type="button" aria-label="Fechar" data-fechar>&times;</button>
+    <span class="selo">Catálogo baixando</span>
+    <h3 id="janelaTitulo">Quer receber o próximo?</h3>
+    <p>Cadastre seu WhatsApp ou e-mail e receba o catálogo atualizado e as promoções da semana antes de todo mundo. É grátis e você cancela quando quiser.</p>
+    <div class="botoes">
+      <a class="bt bt-vermelho" href="#cadastro" id="janelaCadastro">Quero me cadastrar <span class="seta"></span></a>
+    </div>
+    <button class="agora-nao" type="button" data-fechar>Agora não</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -388,8 +423,36 @@ function toast(msg) {
 }
 
 // botões de baixar: o link já é o download direto do PDF, sem passar por outra parte da página
+// depois do download abre uma janela convidando para o cadastro (só para quem ainda não se cadastrou)
+const memoria = {
+  ler(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  gravar(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+let jaCadastrado = memoria.ler("maria_cadastrado") === "1";
+let janelaMostrada = false;
+function abrirJanela() {
+  $("janela").classList.add("ver");
+  $("toast").classList.remove("ver");
+  $("janelaCadastro").focus({ preventScroll: true });
+}
+function fecharJanela() { $("janela").classList.remove("ver"); }
+document.querySelectorAll("[data-fechar]").forEach((b) => b.addEventListener("click", fecharJanela));
+$("janela").addEventListener("click", (e) => { if (e.target.id === "janela") fecharJanela(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharJanela(); });
+$("janelaCadastro").addEventListener("click", (e) => {
+  e.preventDefault();
+  fecharJanela();
+  $("cadastro").scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(() => $("nome").focus({ preventScroll: true }), 600);
+});
 document.querySelectorAll("[data-baixar]").forEach((a) =>
-  a.addEventListener("click", () => toast("Baixando o catálogo. Confira a pasta de downloads."))
+  a.addEventListener("click", () => {
+    toast("Baixando o catálogo. Confira a pasta de downloads.");
+    if (!jaCadastrado && !janelaMostrada) {
+      janelaMostrada = true;
+      setTimeout(abrirJanela, 1200);
+    }
+  })
 );
 
 // máscara simples do WhatsApp
@@ -479,6 +542,8 @@ $("formCadastro").addEventListener("submit", async (e) => {
     $("ok").scrollIntoView({ behavior: "smooth", block: "center" });
     $("ok").focus({ preventScroll: true });
     toast("Cadastro feito! Você está na lista.");
+    jaCadastrado = true;
+    memoria.gravar("maria_cadastrado", "1");
   } catch {
     $("aviso").textContent = "Não deu para enviar agora. Confira a internet e tente de novo, ou chame a gente no WhatsApp.";
     $("aviso").classList.add("ver");
